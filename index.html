@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kiran doctor portal demo</title>
-<meta name="description" content="A demo doctor portal for a hospital. Patients search doctors by specialty, pick a day and time slot, and send the booking to the doctor on WhatsApp. A doctor view shows today's appointments with buttons to mark seen, cancel or reply on WhatsApp. Clean white and deep blue medical app look with English and Urdu labels, like an online appointment booking system.">
+<title>Consultant portal demo</title>
+<meta name="description" content="A demo portal for one consultant doctor. The doctor sees patients checked and prescriptions written today, writes a prescription and sends it to the patient on WhatsApp, views monthly OPD totals and medicine graphs, and gets suggested replies to patient messages. Clean white and deep blue medical app look, mobile first, like a clinic management or e-prescription system.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f3f6fa,#0b1220);--card:light-dark(#ffffff,#121c2e);--ink:light-dark(#0f1b2d,#e8eef7);--mute:light-dark(#5a6b80,#9aabc2);
---line:light-dark(#e2e8f0,#22314a);--blue:light-dark(#0b4a8f,#5aa2f0);--deep:#0a3a72;--soft:light-dark(#e8f1fb,#16284a);
---red:light-dark(#d7263d,#ff5a6e);--wa:#1faa59;--wa2:#25d366;--amber:light-dark(#b26a00,#f0b14a)}
+--line:light-dark(#e2e8f0,#22314a);--blue:light-dark(#0b4a8f,#5aa2f0);--soft:light-dark(#e8f1fb,#16284a);
+--red:light-dark(#d7263d,#ff5a6e);--wa:#1faa59;--amber:light-dark(#b26a00,#f0b14a);--pink:light-dark(#c2417a,#f07aae)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -21,577 +21,604 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,-appl
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
 .wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .demo{background:#0f1b2d;color:#dfe8f3;font-size:13px;text-align:center;padding:7px 12px}
 .demo b{color:#fff}
-header.top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
+header.top{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
 .bar{display:flex;align-items:center;gap:12px;min-height:64px;flex-wrap:wrap;padding-block:8px}
-.brand{display:flex;align-items:center;gap:10px;margin-right:auto}
-.mark{width:40px;height:40px;flex:none}
-.brand b{display:block;font-size:17px;line-height:1.15}
-.brand small{color:var(--mute);font-size:13px}
-.tabs{display:flex;background:var(--soft);border-radius:999px;padding:4px}
-.tabs button{border:0;background:none;border-radius:999px;padding:9px 16px;font-weight:600;font-size:15px;color:var(--mute);min-height:40px}
+.who{display:flex;align-items:center;gap:10px;margin-right:auto;border:0;background:none;padding:4px;text-align:left;border-radius:12px}
+.av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(140deg,#c2417a,#0b4a8f)}
+.who b{display:block;font-size:17px;line-height:1.15}
+.who small{color:var(--mute);font-size:13px}
+.tabs{display:flex;background:var(--soft);border-radius:999px;padding:4px;gap:2px}
+.tabs button{border:0;background:none;border-radius:999px;padding:9px 14px;font-weight:600;font-size:15px;color:var(--mute);min-height:42px;display:flex;align-items:center;gap:6px;justify-content:center}
 .tabs button[aria-selected=true]{background:var(--blue);color:#fff}
-.hero{background:linear-gradient(160deg,#0b4a8f,#0a3263);color:#fff}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:center;padding-block:clamp(26px,5vw,56px)}
-.hero h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 6px;font-weight:800;letter-spacing:-.01em}
-.hero .ur{font-size:20px;color:#cfe2fb}
-.hero p{color:#cfe0f5;max-width:52ch;margin:12px 0 20px}
-.search{display:flex;background:#fff;border-radius:14px;padding:6px;gap:6px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-.search input{flex:1;border:0;outline:0;background:none;color:#0f1b2d;padding:10px 10px;font-size:16px}
-.search span{display:grid;place-items:center;width:44px;color:#0b4a8f}
-.flow{display:grid;gap:10px}
-.step{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:12px 14px}
-.step i{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;background:#fff;color:#0b4a8f}
-.step.wa i{background:var(--wa2);color:#06371b}
-.step b{display:block}
-.step small{color:#bcd3ee}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:16px 0 6px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 15px;font-weight:600;font-size:14px;min-height:42px;white-space:nowrap}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
-.sec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0 12px}
-.sec h2{font-size:22px;margin:0}
-.sec small{color:var(--mute)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;padding-bottom:36px}
-.doc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
-.dtop{display:flex;gap:12px;align-items:center}
-.av{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-weight:800;font-size:18px;color:#fff}
-.doc h3{margin:0;font-size:18px;line-height:1.2}
-.doc .sub{color:var(--mute);font-size:14px}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;font-size:14px}
-.facts div{background:var(--soft);border-radius:12px;padding:8px 10px}
-.facts span{display:block;color:var(--mute);font-size:13px}
-.facts b{font-weight:700}
-.next{font-size:14px;color:var(--wa)}
-.next.no{color:var(--mute)}
+.tabs svg{width:20px;height:20px;flex:none}
+.bdg{background:var(--red);color:#fff;border-radius:999px;font-size:11px;font-weight:800;padding:0 6px;line-height:18px}
+main{padding-block:18px 40px}
+h1{font-size:clamp(28px,4.5vw,40px);line-height:1.08;margin:0}
+h2{font-size:20px;margin:0}
+.sub{color:var(--mute);font-size:14px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.stat b{display:block;font-size:clamp(28px,5vw,40px);line-height:1.05}
+.stat span{color:var(--mute);font-size:14px}
+.stat.hi{background:linear-gradient(150deg,#0b4a8f,#0a3263);border-color:transparent;color:#fff}
+.stat.hi span{color:#cfe0f5}
+.grid2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.hbars{display:grid;gap:9px}
+.hb{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 2.2em;gap:10px;align-items:center;font-size:14px}
+.hb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb i{display:block;height:14px;border-radius:7px;background:var(--soft)}
+.hb i em{display:block;height:100%;border-radius:7px;background:var(--blue)}
+.hb:first-child i em{background:var(--pink)}
+.hb b{text-align:right}
+.cols{display:flex;align-items:flex-end;gap:3px;height:170px;padding-top:8px;border-bottom:1px solid var(--line)}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;position:relative}
+.col i{display:block;width:100%;max-width:22px;border-radius:5px 5px 2px 2px;background:var(--blue)}
+.col.today i{background:var(--pink)}
+.col.off i{background:var(--line)}
+.col small{position:absolute;bottom:-20px;font-size:11px;color:var(--mute)}
+.axis{height:22px}
+.list{display:grid;gap:10px}
+.pt{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.pt h4{margin:0;font-size:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pt p{margin:0;color:var(--mute);font-size:14px}
+.pill{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--soft);color:var(--blue)}
+.pill.ok{background:light-dark(#e4f7ec,#123522);color:var(--wa)}
+.pill.am{background:light-dark(#fff3dc,#3a2a0a);color:var(--amber)}
 .btn{border:0;border-radius:12px;min-height:46px;padding:11px 16px;font-weight:700;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
 .btn.p{background:var(--blue);color:#fff}
 .btn.g{background:var(--wa);color:#fff}
-.btn.o{background:none;border:1px solid var(--line);color:var(--ink)}
+.btn.o{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.btn.s{min-height:42px;padding:8px 14px;font-size:15px}
 .btn.w{width:100%}
-.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:30px}
-.note{font-size:13px;color:var(--mute)}
-/* sheet */
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 13px;font-weight:600;font-size:14px;min-height:40px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.field{display:grid;gap:6px;margin-top:12px}
+.field label,.lbl{font-weight:700;font-size:14px}
+.field input,.field textarea,.field select,.rx select,.rx input{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:11px 12px;font-size:16px;width:100%}
+.field textarea{min-height:70px;resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px}
+.rx{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1.2fr) minmax(0,.7fr) 44px;gap:8px;align-items:center;margin-top:8px}
+.rx button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:20px;line-height:1}
+.err{color:var(--red);font-size:14px;min-height:20px;margin:10px 0 4px}
+.paper{background:#fff;color:#0f1b2d;border-radius:16px;border:1px solid #e2e8f0;padding:16px;font-size:14px}
+.paper .ph{border-bottom:2px solid #0b4a8f;padding-bottom:8px;margin-bottom:10px}
+.paper h3{margin:0;font-size:18px;color:#0b4a8f}
+.paper .rxm{font-size:28px;font-weight:800;color:#c2417a;line-height:1}
+.paper ol{margin:6px 0 10px;padding-left:20px}
+.paper li{margin:3px 0}
+.paper .m{color:#5a6b80}
 .veil{position:fixed;left:0;right:0;top:0;height:100%;background:rgba(6,14,28,.55);z-index:50;display:none;align-items:flex-end;justify-content:center}
 .veil.on{display:flex}
-.sheet{background:var(--card);width:min(560px,100%);max-height:92%;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px))}
+.sheet{background:var(--card);width:min(580px,100%);max-height:92%;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px))}
 @media(min-width:700px){.veil{align-items:center}.sheet{border-radius:22px}}
-.shd{display:flex;gap:12px;align-items:center;margin-bottom:6px}
-.shd .x{margin-left:auto;border:0;background:var(--soft);width:40px;height:40px;border-radius:50%;font-size:20px;line-height:1}
-.lbl{font-weight:700;font-size:15px;margin:16px 0 8px;display:flex;justify-content:space-between;gap:8px}
-.lbl .ur{font-weight:500;color:var(--mute)}
-.days,.slots{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
-.slots{flex-wrap:wrap;overflow:visible}
-.day{flex:none;width:64px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:8px 4px;text-align:center;font-size:13px;color:var(--mute)}
-.day b{display:block;font-size:20px;color:var(--ink)}
-.day[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#d8e8fb}
-.day[aria-pressed=true] b{color:#fff}
-.day:disabled{opacity:.35;cursor:not-allowed}
-.slot{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 10px;font-weight:600;font-size:14px;min-height:42px;min-width:84px}
-.slot[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
-.slot:disabled{text-decoration:line-through;opacity:.4;cursor:not-allowed}
-.field{display:grid;gap:6px;margin-top:12px}
-.field label{font-weight:600;font-size:14px}
-.field input,.field textarea{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px;font-size:16px;width:100%}
-.field textarea{min-height:76px;resize:vertical}
-.err{color:var(--red);font-size:14px;min-height:20px;margin:10px 0 4px}
-.seg{display:flex;gap:8px}
-.seg .chip{flex:1}
-/* confirm */
-.ok{text-align:center;padding:6px 0 4px}
-.tick{width:72px;height:72px;margin:6px auto 10px}
-.ok h3{font-size:26px;margin:0}
-.tok{display:inline-block;margin:10px 0;background:var(--soft);border-radius:12px;padding:6px 14px;font-weight:800;font-size:20px;letter-spacing:.04em}
-.sum{text-align:left;border:1px solid var(--line);border-radius:14px;margin:10px 0 14px}
-.sum div{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-top:1px solid var(--line);font-size:15px}
-.sum div:first-child{border-top:0}
-.sum span{color:var(--mute)}
-.sum b{text-align:right}
-.wabox{background:light-dark(#eafbf1,#0f2b1d);border-radius:14px;padding:12px;margin-bottom:12px;text-align:left;font-size:14px}
-.wabox b{color:var(--wa)}
-/* doctor portal */
-.dash{padding-block:20px 40px}
-.dhead{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;justify-content:space-between}
-.dhead h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0}
-.dhead select{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;font-size:16px;min-height:46px;max-width:100%}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
-.stat b{display:block;font-size:clamp(26px,4vw,36px);line-height:1.1}
-.stat span{color:var(--mute);font-size:14px}
-.stat.hi{background:var(--blue);border-color:var(--blue);color:#fff}
-.stat.hi span{color:#d4e5fa}
-.link{display:flex;gap:12px;align-items:center;background:light-dark(#eafbf1,#0f2b1d);border:1px solid light-dark(#bfeccf,#1d4a31);border-radius:16px;padding:12px 14px;margin-bottom:18px;flex-wrap:wrap}
-.link svg{flex:none}
-.link div{flex:1}
-.link small{display:block;color:var(--mute)}
-.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}
-.list{display:grid;gap:10px}
-.ap{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 12px}
-.ap .t{font-weight:800;font-size:16px;line-height:1.2}
-.ap .t small{display:block;font-weight:600;color:var(--mute);font-size:13px}
-.ap h4{margin:0;font-size:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.ap p{margin:2px 0 0;color:var(--mute);font-size:14px}
-.pill{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--soft);color:var(--blue)}
-.pill.seen{background:light-dark(#e4f7ec,#123522);color:var(--wa)}
-.pill.cx{background:light-dark(#fde8eb,#3a1219);color:var(--red)}
-.pill.new{background:light-dark(#fff3dc,#3a2a0a);color:var(--amber)}
-.acts{grid-column:2;display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.acts button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;font-weight:600;font-size:14px;min-height:44px}
-.acts .wa{background:var(--wa);border-color:var(--wa);color:#fff}
-.ap.done{opacity:.62}
-.side{display:grid;gap:14px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
-.panel h3{margin:0 0 8px;font-size:17px}
-.tl{display:grid;gap:6px}
-.tl div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;align-items:center;font-size:13px;color:var(--mute)}
-.tl i{display:block;height:10px;border-radius:6px;background:var(--soft)}
-.tl i em{display:block;height:100%;border-radius:6px;background:var(--blue)}
-.tpl{display:grid;gap:8px;margin-top:10px}
-.tpl button{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;font-size:15px}
-.tpl button[aria-pressed=true]{border-color:var(--wa);box-shadow:0 0 0 2px var(--wa) inset}
-.msg{white-space:pre-wrap;background:var(--soft);border-radius:12px;padding:12px;font-size:14px;margin:12px 0}
-.bdg{background:var(--red);color:#fff;border-radius:999px;font-size:12px;font-weight:800;padding:1px 7px;margin-left:6px}
-.reset{margin-top:18px;display:flex;justify-content:flex-end}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0f1b2d;color:#fff;border-radius:12px;padding:10px 12px 10px 16px;display:none;gap:12px;align-items:center;z-index:60;font-size:15px;max-width:calc(100% - 32px)}
-.toast.on{display:flex}
-.toast button{background:none;border:0;color:#7fc0ff;font-weight:700;min-height:36px}
-footer{border-top:1px solid var(--line);background:var(--card);color:var(--mute);font-size:13px;padding-block:18px}
-[hidden]{display:none!important}
-@media(max-width:820px){
- .hero .wrap{grid-template-columns:minmax(0,1fr)}
- .cols{grid-template-columns:minmax(0,1fr)}
-}
-@media(max-width:560px){
- .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
- .brand small{display:none}
+.shd{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.x{margin-left:auto;border:0;background:var(--soft);width:42px;height:42px;border-radius:50%;font-size:20px;line-height:1;flex:none}
+.bub{border-radius:16px;padding:10px 12px;font-size:15px;max-width:88%;white-space:pre-wrap}
+.bub.in{background:var(--soft);border-bottom-left-radius:4px}
+.bub.out{background:light-dark(#dcf8c6,#1a3d26);margin-left:auto;border-bottom-right-radius:4px}
+.bub small{display:block;color:var(--mute);font-size:12px;margin-top:4px}
+.ai{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--pink);margin:14px 0 6px}
+.note{font-size:13px;color:var(--mute)}
+.ok{text-align:center;padding:4px 0 8px}
+.ok svg{width:64px;height:64px}
+.ok h3{font-size:24px;margin:6px 0 0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0f1b2d;color:#fff;border-radius:12px;padding:10px 16px;display:none;z-index:60;font-size:15px;max-width:calc(100% - 32px)}
+.toast.on{display:block}
+footer{color:var(--mute);font-size:13px;padding-block:6px 24px}
+.empty{color:var(--mute);text-align:center;padding:20px}
+body.out .tabs,body.out .who{visibility:hidden}
+body.out{padding-bottom:0}
+body.out .bar{min-height:16px;padding:0}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
  header.top{position:static}
- .bar{min-height:56px}
- .mark{width:34px;height:34px}
- .brand b{font-size:16px}
- .tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;border-radius:0;background:var(--card);border-top:1px solid var(--line);padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px));gap:8px;box-shadow:0 -6px 20px rgba(10,30,60,.08)}
- .tabs button{flex:1;min-height:48px;border-radius:12px;font-size:15px}
- body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
- .toast{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
- .hero h1{font-size:31px}
- .hero p{font-size:15px;margin:10px 0 16px}
- .step{padding:10px 12px}
- .step i{width:32px;height:32px}
- .sec h2{font-size:20px}
- .doc{padding:14px}
+ .who small{font-size:12px}
+ .tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;border-radius:0;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 20px rgba(10,30,60,.08)}
+ .tabs button{flex:1;flex-direction:column;gap:2px;font-size:12px;border-radius:12px;padding:6px 2px;min-height:54px;position:relative}
+ .tabs .bdg{position:absolute;top:4px;left:calc(50% + 6px)}
+ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+ .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+ .stats{gap:8px}.stat{padding:11px 10px;border-radius:16px}.stat span{font-size:12.5px}
+ .hb{grid-template-columns:minmax(0,7.6em) minmax(0,1fr) 2em;font-size:13.5px}
+ .rx{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}
+ .rx .rxmed{grid-column:1/-1}
  .sheet{padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
- .dash{padding-top:16px}
- .stat{padding:10px 12px}
- .flow{grid-template-columns:minmax(0,1fr)}
- .acts{grid-column:1/-1}
- .ap{grid-template-columns:64px minmax(0,1fr)}
- .dhead select{width:100%}
- .dhead>div{width:100%}
 }
 @media(prefers-reduced-motion:no-preference){.sheet{animation:up .22s ease-out}@keyframes up{from{transform:translateY(24px);opacity:0}}}
 </style>
 </head>
 <body>
-<div class="demo"><b>Demo by StackHive</b>, prepared for Kiran International Hospital · sample doctors and data only</div>
+<div class="demo"><b>Demo by StackHive</b>, prepared for Kiran International Hospital · sample doctor, patients and data only</div>
 
 <header class="top">
  <div class="wrap bar">
-  <div class="brand">
-   <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0b4a8f"/><path d="M16 9h8v7h7v8h-7v7h-8v-7H9v-8h7z" fill="#fff"/><circle cx="31" cy="31" r="6" fill="#25d366" stroke="#fff" stroke-width="2"/></svg>
-   <div><b>Kiran International Hospital</b><small>Doctor appointments · ڈاکٹر اپائنٹمنٹ</small></div>
-  </div>
-  <div class="tabs" role="tablist">
-   <button id="tabP" role="tab" aria-selected="true">Book appointment</button>
-   <button id="tabD" role="tab" aria-selected="false">Doctor portal<span class="bdg" id="bdg" hidden></span></button>
-  </div>
+  <button class="who" id="openProfile" aria-label="Doctor profile">
+   <span class="av" id="ini">DS</span>
+   <span><b id="dName">Dr. Sample</b><small id="dSpec">Consultant Gynaecologist · Kiran International Hospital</small></span>
+  </button>
+  <nav class="tabs" role="tablist" aria-label="Sections">
+   <button role="tab" id="t-today" data-v="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Today</button>
+   <button role="tab" id="t-check" data-v="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/></svg>Prescribe</button>
+   <button role="tab" id="t-reports" data-v="reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Reports</button>
+   <button role="tab" id="t-messages" data-v="messages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.1A8 8 0 1 1 21 12Z"/></svg>Messages<span class="bdg" id="mBdg" hidden></span></button>
+  </nav>
  </div>
 </header>
 
-<main id="viewP">
- <section class="hero">
-  <div class="wrap">
-   <div>
-    <h1>Book your doctor in under a minute</h1>
-    <div class="ur">چند سیکنڈ میں ڈاکٹر سے وقت لیں</div>
-    <p>Pick a specialist, choose a time, and your booking goes straight to the doctor on WhatsApp. No app, no phone queue.</p>
-    <label class="search" for="q">
-     <span aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span>
-     <input id="q" type="search" placeholder="Search doctor or specialty, e.g. child, heart" autocomplete="off">
-    </label>
+<!-- LOGIN -->
+<main id="v-login" class="wrap" hidden>
+ <div class="grid2" style="align-items:center;min-height:60vh">
+  <section>
+   <div class="sub">Consultant portal</div>
+   <h1>Sign in to your OPD</h1>
+   <p class="sub" style="max-width:46ch;font-size:16px">Each doctor has their own login. After signing in, a doctor sees only their own name, patients, prescriptions and reports.</p>
+   <div class="panel" style="margin-top:14px">
+    <div class="field" style="margin-top:0"><label for="lgU">Username</label><input id="lgU" autocomplete="username" autocapitalize="none" placeholder="e.g. sara"></div>
+    <div class="field"><label for="lgP">PIN</label><input id="lgP" type="password" inputmode="numeric" autocomplete="current-password" placeholder="4 digits"></div>
+    <div class="err" id="lgErr" role="alert"></div>
+    <button class="btn p w" id="lgGo">Sign in</button>
    </div>
-   <div class="flow" aria-label="How it works">
-    <div class="step"><i>1</i><div><b>Choose a doctor</b><small>Specialty, timings and fee in one place</small></div></div>
-    <div class="step"><i>2</i><div><b>Pick a day and time</b><small>Only free slots are shown</small></div></div>
-    <div class="step wa"><i><svg width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg></i><div><b>Doctor gets it on WhatsApp</b><small>Booking details arrive on +92 323 2724724</small></div></div>
-   </div>
-  </div>
- </section>
-
- <div class="wrap">
-  <div class="chips" id="specs" role="group" aria-label="Specialties"></div>
-  <div class="sec"><h2 id="countH">Our doctors</h2><small>Sample doctors, timings and fees. Your real doctors go here.</small></div>
-  <div class="grid" id="docs"></div>
+  </section>
+  <section class="panel">
+   <div class="ph"><h2>Demo logins</h2><span class="sub">Tap one to fill it in</span></div>
+   <div class="list" id="lgList"></div>
+   <p class="note" style="margin-top:10px">These are sample doctors for the demo. In the live version each doctor sets their own password.</p>
+  </section>
  </div>
 </main>
 
-<main id="viewD" hidden>
- <div class="wrap dash">
-  <div class="dhead">
-   <div><div class="note" id="todayL"></div><h1>Today's appointments</h1><div class="ur" style="color:var(--mute)">آج کی اپائنٹمنٹس</div></div>
-   <div class="field" style="margin:0"><label for="who">Signed in as (demo)</label><select id="who"></select></div>
-  </div>
-  <div class="stats" id="stats"></div>
-  <div class="link">
-   <svg width="34" height="34" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#25d366"/><path fill="#fff" d="M12 5.5a6.5 6.5 0 0 0-5.6 9.8l-.9 3.2 3.3-.9A6.5 6.5 0 1 0 12 5.5Zm3.1 8.7c-.1.4-.8.8-1.1.8-.5.1-1-.1-2.1-.5a7.7 7.7 0 0 1-3-2.6 3.4 3.4 0 0 1-.7-1.8 2 2 0 0 1 .6-1.4.6.6 0 0 1 .5-.2h.3c.1 0 .3 0 .4.3l.5 1.2v.3l-.4.6c-.1.1-.2.2-.1.4a5 5 0 0 0 2.2 1.9c.2.1.3.1.4-.1l.5-.7c.1-.2.3-.1.4-.1l1.1.5c.2.1.3.1.3.2a1.5 1.5 0 0 1-.1.9Z"/></svg>
-   <div><b>New bookings arrive on WhatsApp</b><small>Linked number: +92 323 2724724 · each booking from the website opens as a WhatsApp message to this number</small></div>
-  </div>
-  <div class="cols">
-   <section>
-    <div class="chips" id="filt" role="group" aria-label="Filter appointments" style="padding-top:0"></div>
-    <div class="list" id="aps"></div>
-   </section>
-   <aside class="side">
-    <div class="panel"><h3>Today at a glance</h3><div class="tl" id="tl"></div></div>
-    <div class="panel"><h3>Upcoming from website</h3><div class="list" id="up"></div></div>
-   </aside>
-  </div>
-  <div class="reset"><button class="btn o" id="reset">Clear demo bookings</button></div>
+<!-- TODAY -->
+<main id="v-today" class="wrap">
+ <div class="head"><div><div class="sub" id="todayDate"></div><h1>Today's OPD</h1><div class="ur" style="color:var(--mute)">آج کی او پی ڈی</div></div>
+  <button class="btn p" id="walkIn">+ New patient</button></div>
+ <div class="stats">
+  <div class="stat hi"><b id="sChecked">0</b><span>Patients checked</span></div>
+  <div class="stat"><b id="sRx">0</b><span>Prescriptions</span></div>
+  <div class="stat"><b id="sMonth">0</b><span>OPD this month</span></div>
+ </div>
+ <div class="grid2">
+  <section class="panel">
+   <div class="ph"><h2>Medicines prescribed today</h2><span class="sub" id="medTotal"></span></div>
+   <div class="hbars" id="medToday"></div>
+  </section>
+  <section>
+   <div class="ph"><h2>Waiting patients</h2><span class="sub" id="qCount"></span></div>
+   <div class="list" id="queue"></div>
+   <div class="ph" style="margin-top:18px"><h2>Checked today</h2><span class="sub">Latest first</span></div>
+   <div class="list" id="done"></div>
+  </section>
  </div>
 </main>
 
-<footer><div class="wrap">Demo by StackHive for Kiran International Hospital. All doctors, patients, timings and fees here are samples. Nothing is stored online: bookings stay in this browser and are sent only when you tap the WhatsApp button.</div></footer>
-
-<div class="veil" id="veil" role="dialog" aria-modal="true" aria-labelledby="shTitle">
- <div class="sheet" id="sheet">
-  <div id="bookForm">
-   <div class="shd"><div class="av" id="shAv"></div><div><h3 id="shTitle" style="margin:0;font-size:19px"></h3><div class="note" id="shSub"></div></div><button class="x" id="close1" aria-label="Close">×</button></div>
-   <div class="lbl">Choose a day <span class="ur">دن منتخب کریں</span></div>
-   <div class="days" id="days"></div>
-   <div class="lbl">Choose a time <span class="ur">وقت منتخب کریں</span></div>
-   <div class="slots" id="slots"></div>
-   <div class="lbl">Patient details <span class="ur">مریض کی معلومات</span></div>
-   <div class="seg" role="group" aria-label="Visit type"><button class="chip" id="vNew" aria-pressed="true">New visit</button><button class="chip" id="vFol" aria-pressed="false">Follow-up</button></div>
-   <div class="field"><label for="pName">Full name · نام</label><input id="pName" autocomplete="name" placeholder="e.g. Ali Raza"></div>
-   <div class="field"><label for="pPhone">Mobile number · موبائل نمبر</label><input id="pPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="03XX XXXXXXX"></div>
-   <div class="field"><label for="pWhy">Reason for visit (optional) · مسئلہ</label><textarea id="pWhy" placeholder="e.g. fever for 3 days"></textarea></div>
+<!-- CHECK / PRESCRIBE -->
+<main id="v-check" class="wrap" hidden>
+ <div class="head"><div><h1>Write prescription</h1><div class="sub">Patient is marked checked and the prescription goes to their WhatsApp.</div></div></div>
+ <div class="grid2">
+  <section class="panel">
+   <div class="row2">
+    <div class="field" style="margin-top:0"><label for="pName">Patient name</label><input id="pName" autocomplete="off" placeholder="e.g. Ayesha Khan"></div>
+    <div class="field" style="margin-top:0"><label for="pAge">Age</label><input id="pAge" inputmode="numeric" placeholder="28"></div>
+   </div>
+   <div class="field"><label for="pPhone">Patient WhatsApp number</label><input id="pPhone" type="tel" inputmode="tel" placeholder="03XX XXXXXXX"></div>
+   <div class="field"><label for="pDx">Diagnosis / complaint</label><input id="pDx" placeholder="e.g. Antenatal check-up, 24 weeks"></div>
+   <div class="chips" id="dxChips" style="margin-top:8px"></div>
+   <div class="lbl" style="margin-top:16px">Medicines</div>
+   <div class="chips" id="medChips" style="margin-top:8px"></div>
+   <div id="rxRows"></div>
+   <button class="btn o s" id="addRow" style="margin-top:10px">+ Add medicine</button>
+   <div class="field"><label for="pAdv">Advice</label><textarea id="pAdv" placeholder="e.g. Plenty of fluids, light walk daily"></textarea></div>
+   <div class="field"><label for="pFu">Follow-up</label><select id="pFu"><option>No follow-up</option><option>After 1 week</option><option>After 2 weeks</option><option selected>After 1 month</option></select></div>
    <div class="err" id="err" role="alert"></div>
-   <button class="btn p w" id="confirm">Confirm booking</button>
-  </div>
-  <div id="done" hidden>
-   <div class="shd"><button class="x" id="close2" aria-label="Close">×</button></div>
-   <div class="ok">
-    <svg class="tick" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36" fill="#1faa59"/><path d="m21 37 10 10 20-22" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <h3>Appointment booked</h3>
-    <div class="ur" style="color:var(--mute)">آپ کی اپائنٹمنٹ بک ہو گئی</div>
-    <div class="tok" id="tok"></div>
+   <div style="display:grid;gap:10px">
+    <button class="btn g w" id="saveSend">Save and send to WhatsApp</button>
+    <button class="btn o w" id="saveOnly">Save without sending</button>
    </div>
-   <div class="sum" id="sum"></div>
-   <div class="wabox">Last step: tap the green button to <b>send this booking to the doctor on WhatsApp</b> (+92 323 2724724). The message is ready, just press send.</div>
-   <a class="btn g w" id="waSend" target="_blank" rel="noopener">
-    <svg width="22" height="22" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
-    Send to doctor on WhatsApp</a>
-   <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap"><button class="btn o w" style="flex:1 1 140px" id="again">Book another</button><button class="btn o w" style="flex:1 1 140px" id="seeD">See doctor view</button></div>
-  </div>
-  <div id="reply" hidden>
-   <div class="shd"><div><h3 style="margin:0;font-size:19px" id="rTitle">Reply on WhatsApp</h3><div class="note" id="rSub"></div></div><button class="x" id="close3" aria-label="Close">×</button></div>
-   <div class="tpl" id="tpl" role="group" aria-label="Quick replies"></div>
-   <div class="msg" id="rMsg"></div>
-   <a class="btn g w" id="rSend" target="_blank" rel="noopener">Open in WhatsApp</a>
-   <p class="note" id="rNote"></p>
-  </div>
+  </section>
+  <section class="panel">
+   <div class="ph"><h2>Prescription preview</h2><span class="sub">Updates as you type</span></div>
+   <div class="paper" id="paper"></div>
+  </section>
  </div>
-</div>
+</main>
 
-<div class="toast" id="toast" role="status"><span id="tMsg"></span><button id="tUndo">Undo</button></div>
+<!-- REPORTS -->
+<main id="v-reports" class="wrap" hidden>
+ <div class="head"><div><h1>Monthly report</h1><div class="sub">Daily OPD and medicines, month by month</div></div>
+  <div class="chips" id="monthChips"></div></div>
+ <div class="stats">
+  <div class="stat hi"><b id="rOpd">0</b><span>Total OPD</span></div>
+  <div class="stat"><b id="rRx">0</b><span>Prescriptions</span></div>
+  <div class="stat"><b id="rAvg">0</b><span>Average a day</span></div>
+ </div>
+ <div class="grid2">
+  <section class="panel">
+   <div class="ph"><h2>Daily OPD</h2><span class="sub" id="rBusy"></span></div>
+   <div class="cols" id="daily"></div><div class="axis"></div>
+   <div class="note" style="margin-top:6px">Each bar is one day. Pink is today. Grey days are off days.</div>
+  </section>
+  <section class="panel">
+   <div class="ph"><h2>Medicines this month</h2><span class="sub" id="rMedTotal"></span></div>
+   <div class="hbars" id="medMonth"></div>
+  </section>
+ </div>
+</main>
+
+<!-- MESSAGES -->
+<main id="v-messages" class="wrap" hidden>
+ <div class="head"><div><h1>Patient messages</h1><div class="sub" id="msgSub"></div></div>
+  <div class="chips" role="group" aria-label="Reply language"><button class="chip" id="lnEn" aria-pressed="true">English</button><button class="chip" id="lnUr" aria-pressed="false">Roman Urdu</button></div></div>
+ <div class="grid2">
+  <section><div class="list" id="inbox"></div></section>
+  <section class="panel">
+   <div class="ph"><h2>Try the AI reply</h2><span class="sub">Type any patient message</span></div>
+   <div class="field" style="margin-top:0"><label for="tryIn">Patient's message</label><textarea id="tryIn" placeholder="e.g. Doctor sahiba ye goli khane ke baad chakkar aa rahe hain"></textarea></div>
+   <button class="btn p w" id="tryGo" style="margin-top:10px">Write AI reply</button>
+   <div id="tryOut" style="margin-top:12px"></div>
+  </section>
+ </div>
+</main>
+
+<div class="wrap"><footer>Demo by StackHive for Kiran International Hospital. Doctor, patients, medicines and numbers are sample data. Nothing is stored online: changes stay in this browser, and messages go only when you tap a WhatsApp button.</footer></div>
+
+<div class="veil" id="veil" role="dialog" aria-modal="true" aria-label="Details">
+ <div class="sheet" id="sheet"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 {
-const WA = '923232724724';
-const D = [
- {id:'gm',sp:'General Medicine',ur:'جنرل میڈیسن',q:'MBBS, FCPS (Medicine)',days:[0,1,2,3,4,5,6],from:9,to:14,step:15,fee:1000,c:'#0b4a8f',k:'fever flu bp sugar diabetes general physician'},
- {id:'pe',sp:'Paediatrics',ur:'بچوں کے امراض',q:'MBBS, FCPS (Paeds)',days:[1,2,3,4,5,6],from:18,to:21,step:15,fee:1500,c:'#1f8a70',k:'child children baby kids vaccine pediatric'},
- {id:'gy',sp:'Gynaecology',ur:'امراضِ نسواں',q:'MBBS, FCPS (Gynae)',days:[1,2,3,4,5,6],from:10,to:13,step:20,fee:2000,c:'#c2417a',k:'women pregnancy gynae obstetrics lady'},
- {id:'ca',sp:'Cardiology',ur:'دل کے امراض',q:'MBBS, FCPS (Cardiology)',days:[1,3,5],from:17,to:20,step:20,fee:2500,c:'#d7263d',k:'heart chest pain bp cardiac'},
- {id:'or',sp:'Orthopaedics',ur:'ہڈیوں کے امراض',q:'MBBS, FCPS (Ortho)',days:[2,4,6],from:16,to:19,step:20,fee:2500,c:'#7a5af5',k:'bone joint back knee fracture'},
- {id:'de',sp:'Dermatology',ur:'جلد کے امراض',q:'MBBS, FCPS (Derma)',days:[2,5],from:15,to:18,step:15,fee:2000,c:'#d9822b',k:'skin hair acne allergy'},
- {id:'en',sp:'ENT',ur:'کان، ناک، گلا',q:'MBBS, FCPS (ENT)',days:[1,4],from:17,to:20,step:15,fee:1800,c:'#2a7fb8',k:'ear nose throat sinus'},
- {id:'dn',sp:'Dental',ur:'دانتوں کا علاج',q:'BDS, FCPS (Dentistry)',days:[1,2,3,4,5,6],from:11,to:17,step:30,fee:1500,c:'#3a9d9b',k:'teeth tooth dentist gums'}
-];
-const WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-const MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const $ = i => document.getElementById(i);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const rs = n => 'Rs ' + n.toLocaleString('en-PK');
-const AB = {gm:'GM',pe:'PD',gy:'GY',ca:'CA',or:'OR',de:'DM',en:'ENT',dn:'DN'};
-const ab = d => AB[d.id] || d.sp.slice(0,2);
-const t12 = m => { const h = Math.floor(m/60), mm = m%60; return ((h+11)%12+1) + ':' + String(mm).padStart(2,'0') + ' ' + (h<12?'AM':'PM'); };
-const hr = h => ((h+11)%12+1) + (h<12?' AM':' PM');
-const dayKey = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const dLong = d => WD[d.getDay()] + ', ' + d.getDate() + ' ' + MO[d.getMonth()] + ' ' + d.getFullYear();
-const daysTxt = d => d.days.length===7 ? 'Every day' : d.days.length===6 && !d.days.includes(0) ? 'Mon to Sat' : d.days.map(x=>WD[x]).join(', ');
-const hash = s => { let h = 7; for (const c of s) h = (h*31 + c.charCodeAt(0)) % 9973; return h; };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MO = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const pad = n => String(n).padStart(2,'0');
+const dk = d => d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate());
+const t12 = d => ((d.getHours()+11)%12+1) + ':' + pad(d.getMinutes()) + ' ' + (d.getHours()<12 ? 'AM' : 'PM');
+const now = new Date(), today = dk(now);
+const WA_ICON = '<svg width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>';
 
-let store = [], stMap = {};
-function load() {
- try { store = JSON.parse(localStorage.getItem('kih-demo-bookings') || '[]'); } catch (e) { store = []; }
- try { stMap = JSON.parse(localStorage.getItem('kih-demo-status') || '{}'); } catch (e) { stMap = {}; }
- if (!Array.isArray(store)) store = [];
-}
-load();
-const save = () => { try { localStorage.setItem('kih-demo-bookings', JSON.stringify(store)); localStorage.setItem('kih-demo-status', JSON.stringify(stMap)); } catch (e) {} };
-
-const now = new Date();
-const today0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-const nowMin = now.getHours()*60 + now.getMinutes();
-
-function slotsFor(d, date) {
- const out = [], k = dayKey(date), isToday = k === dayKey(today0);
- for (let m = d.from*60; m < d.to*60; m += d.step) {
-  const taken = hash(d.id + k + m) % 10 < 3 || store.some(b => b.doc===d.id && b.date===k && b.min===m && b.st!=='cx');
-  out.push({m, off: taken || (isToday && m <= nowMin + 10)});
+/* ---------- demo doctors, each with their own data ---------- */
+const DOCS = [
+ {id:'sara', pin:'1234', name:'Dr. Sara Sample', spec:'Consultant Gynaecologist', g:'f',
+  meds:[['fa','Folic acid 5 mg',16],['fe','Iron (ferrous sulphate)',14],['ca','Calcium + Vitamin D',13],['pg','Dydrogesterone 10 mg',7],['mf','Metformin 500 mg',6],['ma','Mefenamic acid 250 mg',7],['mz','Metronidazole 400 mg',5],['tx','Tranexamic acid 500 mg',4],['cx','Cefixime 400 mg',5],['pc','Paracetamol 500 mg',8],['om','Omeprazole 20 mg',6],['ct','Clotrimazole vaginal',4]],
+  dx:['Antenatal check-up','Anaemia in pregnancy','PCOS','Irregular periods','Painful periods','UTI','Vaginal infection','Postnatal check-up'],
+  names:['Ayesha','Fatima','Sana','Hina','Mariam','Zainab','Rabia','Amna','Sadia','Iqra','Nimra','Bushra'],
+  queue:[['Rabia S.',27,'Antenatal visit, 20 weeks'],['Amna J.',31,'Irregular periods'],['Sadia T.',24,'Follow-up, PCOS'],['Iqra H.',29,'Lab reports review'],['Nimra A.',35,'Painful periods'],['Bushra M.',26,'Postnatal check-up']],
+  msgs:[['Fatima B.',12,'Doctor sahiba ye iron wali goli khane ke baad pait mein dard hota hai, kya karun?'],['Hina N.',35,'My ultrasound report is ready. Should I send it here?'],['Zainab M.',58,'Next appointment kab ka hai? Mujhe Saturday ko aana hai.'],['Mariam A.',95,'Thank you doctor, I am feeling much better now.'],['Sana R.',140,'Bohat zyada bleeding ho rahi hai aur chakkar aa rahe hain']]},
+ {id:'bilal', pin:'1234', name:'Dr. Bilal Sample', spec:'Consultant Paediatrician', g:'m',
+  meds:[['pcs','Paracetamol syrup',16],['ibs','Ibuprofen syrup',9],['amx','Amoxicillin syrup',12],['ors','ORS sachets',11],['zn','Zinc syrup',8],['sal','Salbutamol syrup',6],['cet','Cetirizine syrup',7],['vd','Vitamin D drops',6],['fed','Iron drops',5],['azs','Azithromycin syrup',5]],
+  dx:['Fever','Cough and cold','Diarrhoea','Vaccination visit','Growth check','Ear pain','Chest infection','Skin rash'],
+  names:['Ali','Hamza','Zara','Ibrahim','Anaya','Musa','Eman','Hadi','Inaya','Rayyan','Haniya','Saad'],
+  queue:[['Hamza R.',4,'Fever for 2 days'],['Zara K.','8 months','Vaccination visit'],['Musa A.',6,'Cough and cold'],['Eman S.',2,'Loose motions'],['Hadi T.',10,'Ear pain']],
+  msgs:[['Mother of Ali',8,'Doctor sahab bachay ko syrup dene ke baad bhi bukhar hai, dose barha doon?'],['Father of Zara',41,'When is the next vaccine due for my daughter?'],['Mother of Eman',77,'Shukriya doctor sahab, ab bachi theek hai.'],['Mother of Saad',130,'Bacha saans lene mein mushkil mehsoos kar raha hai']]},
+ {id:'nadia', pin:'1234', name:'Dr. Nadia Sample', spec:'Consultant Physician (Medicine)', g:'f',
+  meds:[['pc5','Paracetamol 500 mg',14],['aml','Amlodipine 5 mg',10],['met','Metformin 500 mg',11],['ome','Omeprazole 20 mg',10],['amo','Amoxicillin 500 mg',7],['ctz','Cetirizine 10 mg',6],['ato','Atorvastatin 10 mg',8],['los','Losartan 50 mg',7],['vd3','Vitamin D3',6],['azi','Azithromycin 500 mg',4]],
+  dx:['High blood pressure','Diabetes follow-up','Fever','Acidity','Chest infection','Allergy','Body aches','Cholesterol check'],
+  names:['Tariq','Shazia','Imran','Rehana','Kashif','Nasreen','Arif','Samina','Javed','Farzana','Waqas','Rukhsana'],
+  queue:[['Tariq M.',52,'BP follow-up'],['Shazia K.',46,'Sugar check'],['Kashif A.',38,'Fever and body ache'],['Nasreen B.',61,'Acidity'],['Waqas R.',33,'Cough for a week']],
+  msgs:[['Imran S.',15,'Doctor sahiba BP ki goli kis waqt leni hai, subah ya raat?'],['Rehana T.',52,'My sugar test report came, fasting 160. Sending photo.'],['Arif H.',90,'Kal OPD open hogi? Mujhe follow-up ke liye aana hai.'],['Samina J.',150,'Seene mein shadeed dard ho raha hai']]}
+];
+let curPatient = null, rows = [], mSel = 1;
+let DOC = null, MEDS = [], MED = {}, DX = [], NAMES = [], hist = [], sampleDone = [], sampleQueue = [], sampleMsgs = [], S = null, KEY = '';
+const LAST = ['K.','B.','R.','S.','N.','A.','M.','J.','T.','H.'];
+const months = [];
+for (let back = 1; back >= 0; back--) months.push(new Date(now.getFullYear(), now.getMonth()-back, 1));
+const FREQ = ['Once daily','Twice daily','Three times daily','At night'];
+let seed = 1;
+const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const pick = () => { const tot = MEDS.reduce((a,m) => a+m.w, 0); let r = rnd()*tot; for (const m of MEDS) { r -= m.w; if (r <= 0) return m.id; } return MEDS[0].id; };
+const save = () => { if (KEY) try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+function loadDoctor(doc) {
+ DOC = doc; KEY = 'kih-consultant-demo:' + doc.id;
+ MEDS = doc.meds.map(([id,n,w]) => ({id,n,w})); MED = Object.fromEntries(MEDS.map(m => [m.id, m])); DX = doc.dx; NAMES = doc.names;
+ seed = 0; for (const c of doc.id) seed = (seed*31 + c.charCodeAt(0)) | 0; seed += now.getFullYear()*13 + now.getMonth();
+ hist = [];
+ for (const m0 of months) {
+  const last = m0.getMonth()===now.getMonth() ? now.getDate() : new Date(m0.getFullYear(), m0.getMonth()+1, 0).getDate();
+  for (let d = 1; d <= last; d++) {
+   const dt = new Date(m0.getFullYear(), m0.getMonth(), d), k = dk(dt);
+   if (dt.getDay() === 0) { hist.push({date:k, n:0, rx:0, meds:{}, off:1}); continue; }
+   const n = k === today ? 9 : 12 + Math.floor(rnd()*16);
+   const meds = {}; let rx = 0;
+   for (let p = 0; p < n; p++) {
+    if (rnd() < 0.1) continue;
+    rx++;
+    const c = 1 + Math.floor(rnd()*3), got = new Set();
+    while (got.size < c) got.add(pick());
+    for (const id of got) meds[id] = (meds[id]||0) + 1;
+   }
+   hist.push({date:k, n, rx, meds});
+  }
  }
- return out;
-}
-function nextFree(d) {
- for (let i = 0; i < 8; i++) {
-  const dt = new Date(today0); dt.setDate(dt.getDate()+i);
-  if (!d.days.includes(dt.getDay())) continue;
-  const s = slotsFor(d, dt).find(x => !x.off);
-  if (s) return (i===0 ? 'Today' : i===1 ? 'Tomorrow' : WD[dt.getDay()]) + ', ' + t12(s.m);
- }
- return '';
+ sampleDone = Array.from({length:9}, (_,i) => { const t = new Date(now); t.setHours(9, 10 + i*22, 0, 0); return {id:'s'+i, name: NAMES[i] + ' ' + LAST[i%LAST.length], dx: DX[i%DX.length], at: t.getTime(), smp:1}; });
+ sampleQueue = doc.queue.map(([name,age,why],i) => ({id:'q'+i, name, age, why}));
+ sampleMsgs = doc.msgs.map(([name,mins,text],i) => ({id:'m'+i, name, mins, text}));
+ S = {rx:[], seen:{}, replied:{}, prof:{name:doc.name, spec:doc.spec, clinic:'Kiran International Hospital', replyAt:'7:00 PM'}, lang:'en'};
+ try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && typeof o === 'object') S = Object.assign(S, o, {prof: Object.assign(S.prof, o.prof||{})}); } catch (e) {}
+ if (!Array.isArray(S.rx)) S.rx = [];
+ rows = [{id:'', freq:'Once daily', days:'30'}]; curPatient = null; mSel = 1;
+ $('dxChips').innerHTML = DX.map(d => `<button class="chip" data-dx="${esc(d)}">${esc(d)}</button>`).join('');
+ $('medChips').innerHTML = MEDS.slice(0,6).map(m => `<button class="chip" data-q="${m.id}">+ ${esc(m.n.split(' (')[0])}</button>`).join('');
+ for (const id of ['pName','pAge','pPhone','pDx','pAdv']) $(id).value = '';
+ $('tryIn').value = ''; $('tryOut').innerHTML = '';
 }
 
-/* ---------- patient side ---------- */
-let spec = 'All';
-function renderSpecs() {
- $('specs').innerHTML = ['All', ...D.map(d=>d.sp)].map(s => `<button class="chip" data-s="${esc(s)}" aria-pressed="${s===spec}">${esc(s)}</button>`).join('');
-}
-function renderDocs() {
- const q = $('q').value.trim().toLowerCase();
- const list = D.filter(d => (spec==='All' || d.sp===spec) && (!q || (d.sp+' '+d.k+' '+d.ur).toLowerCase().includes(q)));
- $('countH').textContent = list.length + (list.length===1 ? ' doctor' : ' doctors') + (spec==='All' ? ' available' : ' in ' + spec);
- $('docs').innerHTML = list.length ? list.map(d => {
-  const nf = nextFree(d);
-  return `<article class="doc">
-   <div class="dtop"><div class="av" style="background:${d.c}">${ab(d)}</div>
-    <div><h3>${esc(d.sp)} <span class="ur" style="font-size:15px;color:var(--mute)">${esc(d.ur)}</span></h3><div class="sub">Dr. Sample · ${esc(d.q)}</div></div></div>
-   <div class="facts"><div><span>Days</span><b>${daysTxt(d)}</b></div><div><span>Timings</span><b>${hr(d.from)} to ${hr(d.to)}</b></div>
-    <div><span>Consultation fee</span><b>${rs(d.fee)}</b></div><div><span>Visit length</span><b>${d.step} min</b></div></div>
-   <div class="next ${nf?'':'no'}">${nf ? 'Next free: ' + nf : 'Fully booked this week'}</div>
-   <button class="btn p w" data-book="${d.id}">Book appointment</button>
-  </article>`;
- }).join('') : `<div class="empty">No doctor matches “${esc(q)}”. Try another word, like heart, child or skin.</div>`;
-}
-$('specs').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b) return; spec = b.dataset.s; renderSpecs(); renderDocs(); });
-$('q').addEventListener('input', renderDocs);
-$('docs').addEventListener('click', e => { const b = e.target.closest('[data-book]'); if (b) openBook(b.dataset.book); });
+const toast = m => { $('toast').textContent = m; $('toast').classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => $('toast').classList.remove('on'), 2800); };
+const waNum = p => { const x = String(p||'').replace(/\D/g,''); return /^03\d{9}$/.test(x) ? '92' + x.slice(1) : /^923\d{9}$/.test(x) ? x : ''; };
+const waLink = (num, text) => 'https://wa.me/' + (num||'') + '?text=' + encodeURIComponent(text);
+const docTitle = () => S.prof.name;
 
-/* ---------- booking sheet ---------- */
-let cur = null, selDay = null, selMin = null, visit = 'New visit', lastFocus = null;
-function show(part) { for (const p of ['bookForm','done','reply']) $(p).hidden = p !== part; $('veil').classList.add('on'); document.body.style.overflow = 'hidden'; }
-function closeSheet() { $('veil').classList.remove('on'); document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
-function openBook(id) {
- lastFocus = document.activeElement;
- cur = D.find(d => d.id===id); selDay = null; selMin = null; $('err').textContent = '';
- $('shAv').textContent = ab(cur); $('shAv').style.background = cur.c;
- $('shTitle').textContent = cur.sp + ' · Dr. Sample';
- $('shSub').textContent = rs(cur.fee) + ' · ' + daysTxt(cur) + ', ' + hr(cur.from) + ' to ' + hr(cur.to);
- for (let i = 0; i < 8; i++) {
-  const dt = new Date(today0); dt.setDate(dt.getDate()+i);
-  if (cur.days.includes(dt.getDay()) && slotsFor(cur, dt).some(x=>!x.off)) { selDay = dayKey(dt); break; }
- }
- renderDays(); renderSlots(); show('bookForm');
- setTimeout(() => $('close1').focus(), 30);
+/* ---------- header / profile ---------- */
+function renderHead() {
+ $('dName').textContent = S.prof.name;
+ $('dSpec').textContent = S.prof.spec + ' · ' + S.prof.clinic;
+ $('ini').textContent = S.prof.name.replace(/^Dr\.?\s*/i,'').split(/\s+/).map(w => w[0]||'').join('').slice(0,2).toUpperCase() || 'DR';
+ document.title = S.prof.name + ' · consultant portal demo';
 }
-function renderDays() {
- let h = '';
- for (let i = 0; i < 8; i++) {
-  const dt = new Date(today0); dt.setDate(dt.getDate()+i);
-  const k = dayKey(dt), ok = cur.days.includes(dt.getDay()) && slotsFor(cur, dt).some(x=>!x.off);
-  h += `<button class="day" data-d="${k}" aria-pressed="${k===selDay}" ${ok?'':'disabled'}>${i===0?'Today':i===1?'Tmrw':WD[dt.getDay()]}<b>${dt.getDate()}</b>${MO[dt.getMonth()]}</button>`;
- }
- $('days').innerHTML = h;
-}
-function renderSlots() {
- if (!selDay) { $('slots').innerHTML = '<div class="note">No free day this week. Please call the hospital.</div>'; return; }
- const [y,m,d] = selDay.split('-').map(Number);
- $('slots').innerHTML = slotsFor(cur, new Date(y,m-1,d)).map(s => `<button class="slot" data-m="${s.m}" aria-pressed="${s.m===selMin}" ${s.off?'disabled aria-label="'+t12(s.m)+' booked"':''}>${t12(s.m)}</button>`).join('');
-}
-$('days').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (!b || b.disabled) return; selDay = b.dataset.d; selMin = null; renderDays(); renderSlots(); });
-$('slots').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (!b || b.disabled) return; selMin = +b.dataset.m; renderSlots(); $('err').textContent=''; });
-for (const [id, v] of [['vNew','New visit'],['vFol','Follow-up']]) $(id).addEventListener('click', () => { visit = v; $('vNew').setAttribute('aria-pressed', v==='New visit'); $('vFol').setAttribute('aria-pressed', v==='Follow-up'); });
 
-function waText(b, d) {
- const [y,m,dd] = b.date.split('-').map(Number);
- return ['*New appointment - Kiran International Hospital*',
-  '',
-  'Token: ' + b.tok,
-  'Doctor: ' + d.sp + ' (Dr. Sample)',
-  'Date: ' + dLong(new Date(y,m-1,dd)),
-  'Time: ' + t12(b.min),
-  'Patient: ' + b.name,
-  'Mobile: ' + b.phone,
-  'Visit: ' + b.visit,
-  b.why ? 'Reason: ' + b.why : '',
-  'Fee: ' + rs(d.fee),
-  '',
-  '_Sent from the online booking demo by StackHive_'].filter((l,i,a) => l !== '' || a[i-1] !== '').join('\n');
+/* ---------- numbers ---------- */
+const myToday = () => S.rx.filter(r => r.date === today);
+function dayStats(k) {
+ const h = hist.find(x => x.date === k) || {n:0, rx:0, meds:{}};
+ const meds = Object.assign({}, h.meds); let n = h.n, rx = h.rx;
+ for (const r of S.rx.filter(r => r.date === k)) { n++; if (r.meds.length) rx++; for (const m of r.meds) meds[m.id] = (meds[m.id]||0) + 1; }
+ return {n, rx, meds, off: h.off && !S.rx.some(r => r.date === k)};
 }
-$('confirm').addEventListener('click', () => {
- const name = $('pName').value.trim(), phone = $('pPhone').value.replace(/[^\d+]/g,''), why = $('pWhy').value.trim();
- let e = '';
- if (selMin === null) e = 'Please choose a time slot.';
- else if (name.length < 3) e = 'Please enter the patient’s full name.';
- else if (!/^(\+?92|0)3\d{9}$/.test(phone)) e = 'Please enter a valid mobile number, like 0300 1234567.';
- $('err').textContent = e;
- if (e) return;
- const b = {tok: 'K-' + (201 + store.length), doc: cur.id, date: selDay, min: selMin, name, phone, why, visit, at: Date.now(), st: 'new'};
- store.push(b); save();
- const [y,m,d] = b.date.split('-').map(Number);
- $('tok').textContent = 'Token ' + b.tok;
- $('sum').innerHTML = [['Doctor', cur.sp + ' · Dr. Sample'],['Date', dLong(new Date(y,m-1,d))],['Time', t12(b.min)],['Patient', name],['Fee at counter', rs(cur.fee)]]
-  .map(([k,v]) => `<div><span>${k}</span><b>${esc(v)}</b></div>`).join('');
- $('waSend').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(waText(b, cur));
- for (const f of ['pName','pPhone','pWhy']) $(f).value = '';
- show('done'); $('sheet').scrollTop = 0;
- renderDocs(); renderDash();
-});
-$('again').addEventListener('click', () => { const id = cur.id; closeSheet(); openBook(id); });
-$('seeD').addEventListener('click', () => { closeSheet(); who = cur.id; fil = 'All'; location.hash = 'doctor'; route(); });
-for (const id of ['close1','close2','close3']) $(id).addEventListener('click', closeSheet);
-$('veil').addEventListener('click', e => { if (e.target === $('veil')) closeSheet(); });
-addEventListener('keydown', e => { if (e.key === 'Escape' && $('veil').classList.contains('on')) closeSheet(); });
+function monthStats(m0) {
+ const pre = m0.getFullYear() + '-' + pad(m0.getMonth()+1);
+ const days = hist.filter(h => h.date.startsWith(pre)).map(h => Object.assign({date:h.date}, dayStats(h.date)));
+ const meds = {}; let n = 0, rx = 0;
+ for (const d of days) { n += d.n; rx += d.rx; for (const id in d.meds) meds[id] = (meds[id]||0) + d.meds[id]; }
+ return {days, meds, n, rx};
+}
+function bars(el, meds, max) {
+ const arr = Object.entries(meds).sort((a,b) => b[1]-a[1]).slice(0, max || 12);
+ const top = arr.length ? arr[0][1] : 1;
+ el.innerHTML = arr.length ? arr.map(([id,c]) => `<div class="hb"><span title="${esc(MED[id].n)}">${esc(MED[id].n)}</span><i><em style="width:${Math.max(4, c/top*100)}%"></em></i><b>${c}</b></div>`).join('') : '<div class="empty">No medicines yet</div>';
+ return arr.reduce((a,[,c]) => a+c, 0);
+}
 
-/* ---------- doctor portal ---------- */
-const NAMES = ['Ahmed K.','Sana M.','Bilal R.','Fatima Z.','Usman T.','Hina S.','Imran A.','Mariam N.','Zain H.','Ayesha B.'];
-const WHY = {gm:['Fever and body ache','BP check','Sugar follow-up','Cough for a week','Weakness'],pe:['Child fever','Vaccination','Cough and cold','Growth check','Ear pain'],gy:['Routine pregnancy check','Ultrasound review','Follow-up','Consultation','Lab results'],ca:['Chest pain','BP follow-up','ECG review','Breathlessness','Echo report'],or:['Knee pain','Back pain','Plaster review','Shoulder pain','X-ray review'],de:['Acne','Skin allergy','Hair fall','Rash','Follow-up'],en:['Ear pain','Sinus','Sore throat','Hearing check','Follow-up'],dn:['Toothache','Scaling','Filling','Braces review','Gum bleeding']};
-const sample = {};
-function buildSamples() {
-for (const d of D) {
- const n = 6, span = (d.to - d.from)*60;
- sample[d.id] = Array.from({length:n}, (_,i) => {
-  const m = d.from*60 + Math.floor(i*span/n/d.step)*d.step;
-  const st = stMap[d.id + '|K-' + (101+i)] || (i===0 || i===2 ? 'seen' : i===1 ? 'cx' : 'wait');
-  return {tok: 'K-' + (101+i), doc: d.id, date: dayKey(today0), min: m, name: NAMES[(hash(d.id)+i)%NAMES.length], phone: '03XX XXXXX' + (10+i), why: WHY[d.id][i%5], visit: i%3 ? 'New visit' : 'Follow-up', st, smp: 1};
+/* ---------- TODAY ---------- */
+function renderToday() {
+ $('todayDate').textContent = WD[now.getDay()] + ', ' + now.getDate() + ' ' + MO[now.getMonth()] + ' ' + now.getFullYear();
+ const d = dayStats(today), m = monthStats(months[1]);
+ $('sChecked').textContent = d.n; $('sRx').textContent = d.rx; $('sMonth').textContent = m.n;
+ const tot = bars($('medToday'), d.meds, 8);
+ $('medTotal').textContent = tot + ' medicines written';
+ const q = sampleQueue.filter(p => !S.seen[p.id]);
+ $('qCount').textContent = q.length + ' waiting';
+ $('queue').innerHTML = q.length ? q.map((p,i) => `<div class="pt"><div><h4>${esc(p.name)} <span class="pill am">Token ${i+10}</span></h4><p>${esc(p.age)}${typeof p.age==='number'?' yrs':''} · ${esc(p.why)}</p></div><button class="btn p s" data-chk="${p.id}">Check</button></div>`).join('') : '<div class="panel empty">No one is waiting. Tap + New patient for a walk-in.</div>';
+ const mine = myToday().slice().reverse().map(r => ({id:r.id, name:r.name, age:r.age, dx:r.dx, at:r.at, phone:r.phone, sent:r.sent, mine:1, n:r.meds.length}));
+ const list = [...mine, ...sampleDone.slice().reverse().map(s => Object.assign({n:1}, s))];
+ $('done').innerHTML = list.slice(0, 8).map(r => `<div class="pt"><div><h4>${esc(r.name)} ${r.mine ? (r.sent ? '<span class="pill ok">Sent on WhatsApp</span>' : '<span class="pill">Saved</span>') : '<span class="pill ok">Checked</span>'}</h4><p>${t12(new Date(r.at))} · ${esc(r.dx || 'Check-up')}</p></div>${r.mine ? `<button class="btn o s" data-view="${r.id}">View</button>` : ''}</div>`).join('');
+}
+$('queue').addEventListener('click', e => { const b = e.target.closest('[data-chk]'); if (!b) return; const p = sampleQueue.find(x => x.id === b.dataset.chk); startCheck(p); });
+$('done').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (!b) return; const r = S.rx.find(x => x.id === b.dataset.view); if (r) showRx(r, false); });
+$('walkIn').addEventListener('click', () => startCheck(null));
+
+/* ---------- CHECK / PRESCRIBE ---------- */
+
+function startCheck(p) {
+ curPatient = p;
+ $('pName').value = p ? p.name : ''; $('pAge').value = p ? p.age : ''; $('pPhone').value = '';
+ $('pDx').value = p ? p.why : ''; $('pAdv').value = ''; $('pFu').value = 'After 1 month';
+ rows = [{id:'', freq:'Once daily', days:'30'}]; $('err').textContent = '';
+ renderRows(); go('check');
+ setTimeout(() => { try { (p ? $('pPhone') : $('pName')).focus(); } catch (e) {} }, 60);
+}
+function renderRows() {
+ $('rxRows').innerHTML = rows.map((r,i) => `<div class="rx">
+  <select class="rxmed" data-i="${i}" data-k="id" aria-label="Medicine ${i+1}"><option value="">Choose medicine</option>${MEDS.map(m => `<option value="${m.id}" ${m.id===r.id?'selected':''}>${esc(m.n)}</option>`).join('')}</select>
+  <select data-i="${i}" data-k="freq" aria-label="How often">${FREQ.map(f => `<option ${f===r.freq?'selected':''}>${f}</option>`).join('')}</select>
+  <input data-i="${i}" data-k="days" inputmode="numeric" value="${esc(r.days)}" aria-label="Days">
+  <button data-del="${i}" aria-label="Remove medicine">×</button></div>`).join('');
+ renderPaper();
+}
+$('rxRows').addEventListener('input', e => { const t = e.target; if (t.dataset.k) { rows[+t.dataset.i][t.dataset.k] = t.value; renderPaper(); } });
+$('rxRows').addEventListener('change', e => { const t = e.target; if (t.dataset.k) { rows[+t.dataset.i][t.dataset.k] = t.value; renderPaper(); } });
+$('rxRows').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (!b) return; rows.splice(+b.dataset.del, 1); if (!rows.length) rows.push({id:'', freq:'Once daily', days:'30'}); renderRows(); });
+$('addRow').addEventListener('click', () => { rows.push({id:'', freq:'Once daily', days:'7'}); renderRows(); });
+$('dxChips').addEventListener('click', e => { const b = e.target.closest('[data-dx]'); if (!b) return; $('pDx').value = b.dataset.dx; renderPaper(); });
+$('medChips').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (!b) return; const empty = rows.find(r => !r.id); if (empty) empty.id = b.dataset.q; else rows.push({id:b.dataset.q, freq:'Once daily', days:'30'}); renderRows(); });
+for (const id of ['pName','pAge','pPhone','pDx','pAdv','pFu']) { $(id).addEventListener('input', renderPaper); $(id).addEventListener('change', renderPaper); }
+
+function draft() {
+ return {name:$('pName').value.trim(), age:$('pAge').value.trim(), phone:$('pPhone').value.trim(), dx:$('pDx').value.trim(), adv:$('pAdv').value.trim(), fu:$('pFu').value,
+  meds: rows.filter(r => r.id).map(r => ({id:r.id, freq:r.freq, days:String(r.days||'').replace(/\D/g,'') || '7'}))};
+}
+function paperHTML(r, when) {
+ const d = when ? new Date(when) : now;
+ return `<div class="ph"><div><h3>${esc(S.prof.name)}</h3><div class="m">${esc(S.prof.spec)} · ${esc(S.prof.clinic)}</div></div><div class="rxm">℞</div></div>
+  <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><div><b>${esc(r.name || 'Patient name')}</b>${r.age ? ', ' + esc(r.age) + (/^\d+$/.test(String(r.age)) ? ' yrs' : '') : ''}</div><div class="m">${d.getDate()} ${MO[d.getMonth()].slice(0,3)} ${d.getFullYear()}</div></div>
+  <div class="m" style="margin-top:4px">Diagnosis: ${esc(r.dx || '-')}</div>
+  ${r.meds.length ? `<ol>${r.meds.map(m => `<li><b>${esc(MED[m.id].n)}</b><br><span class="m">${esc(m.freq)} · ${esc(m.days)} days</span></li>`).join('')}</ol>` : '<p class="m">No medicine prescribed.</p>'}
+  ${r.adv ? `<div><b>Advice:</b> ${esc(r.adv)}</div>` : ''}
+  <div style="margin-top:6px"><b>Follow-up:</b> ${esc(r.fu)}</div>
+  <div class="m" style="margin-top:10px;font-size:12px">Sample prescription from a demo. Not medical advice.</div>`;
+}
+function renderPaper() { if (DOC) $('paper').innerHTML = paperHTML(draft()); }
+function rxText(r) {
+ return [`*${S.prof.name}*`, `${S.prof.spec}, ${S.prof.clinic}`, '', `Prescription for: ${r.name}${r.age ? ' (' + r.age + (/^\d+$/.test(String(r.age)) ? ' yrs' : '') + ')' : ''}`, `Date: ${new Date(r.at).getDate()} ${MO[new Date(r.at).getMonth()].slice(0,3)} ${new Date(r.at).getFullYear()}`, `Diagnosis: ${r.dx || '-'}`, '',
+  ...(r.meds.length ? r.meds.map((m,i) => `${i+1}. ${MED[m.id].n} - ${m.freq} for ${m.days} days`) : ['No medicine prescribed.']),
+  ...(r.adv ? ['', 'Advice: ' + r.adv] : []), `Follow-up: ${r.fu}`, '', `For questions, reply here. ${S.prof.name} will reply ${DOC.g==='f'?'herself':'himself'} at ${S.prof.replyAt}.`, '_Sent from the consultant portal demo by StackHive_'].join('\n');
+}
+function saveRx(send) {
+ const r = draft(); let e = '';
+ if (r.name.length < 3) e = 'Please enter the patient’s name.';
+ else if (send && !waNum(r.phone)) e = 'Please enter a valid WhatsApp number, like 0300 1234567, or use Save without sending.';
+ else if (r.phone && !waNum(r.phone)) e = 'This WhatsApp number does not look right. Use 03XX XXXXXXX, or leave it empty.';
+ $('err').textContent = e; if (e) return;
+ r.id = 'r' + Date.now(); r.at = Date.now(); r.date = today; r.sent = false; r.pid = curPatient ? curPatient.id : null;
+ S.rx.push(r); if (curPatient) S.seen[curPatient.id] = 1; save();
+ curPatient = null; renderAll(); showRx(r, true);
+}
+$('saveSend').addEventListener('click', () => saveRx(true));
+$('saveOnly').addEventListener('click', () => saveRx(false));
+
+/* ---------- sheet ---------- */
+let lastFocus = null;
+function open(html) { lastFocus = document.activeElement; $('sheet').innerHTML = html; $('veil').classList.add('on'); document.body.style.overflow = 'hidden'; $('sheet').scrollTop = 0; setTimeout(() => { const x = $('sheet').querySelector('.x'); if (x) x.focus(); }, 30); }
+function close() { $('veil').classList.remove('on'); document.body.style.overflow = ''; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+$('veil').addEventListener('click', e => { if (e.target === $('veil') || e.target.closest('.x')) close(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && $('veil').classList.contains('on')) close(); });
+
+function showRx(r, fresh) {
+ const num = waNum(r.phone);
+ open(`<div class="shd"><div><h3 style="margin:0">${fresh ? 'Patient checked' : 'Prescription'}</h3><div class="note">${esc(r.name)} · ${t12(new Date(r.at))}</div></div><button class="x" aria-label="Close">×</button></div>
+  ${fresh ? `<div class="ok"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36" fill="#1faa59"/><path d="m21 37 10 10 20-22" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Saved to today's OPD</h3><div class="note">Counts, charts and the monthly total are updated.</div></div>` : ''}
+  <div class="paper">${paperHTML(r, r.at)}</div>
+  <div style="display:grid;gap:10px;margin-top:14px">
+   ${num ? `<a class="btn g w" id="sendWa" href="${esc(waLink(num, rxText(r)))}" target="_blank" rel="noopener">${WA_ICON} Send to ${esc(r.name)} on WhatsApp</a><div class="note" style="text-align:center">Opens WhatsApp to ${esc(r.phone)} with the prescription typed in. Press send.</div>` : `<div class="note">No WhatsApp number was saved for this patient, so there is nothing to send.</div>`}
+   <button class="btn o w" id="nextPt">${fresh ? 'Next patient' : 'Close'}</button>
+  </div>`);
+ const s = $('sendWa'); if (s) s.addEventListener('click', () => { r.sent = true; save(); renderToday(); });
+ $('nextPt').addEventListener('click', () => { close(); go('today'); });
+}
+
+/* ---------- REPORTS ---------- */
+
+function renderReports() {
+ $('monthChips').innerHTML = months.map((m,i) => `<button class="chip" data-m="${i}" aria-pressed="${i===mSel}">${MO[m.getMonth()]} ${m.getFullYear()}</button>`).join('');
+ const st = monthStats(months[mSel]);
+ const work = st.days.filter(d => !d.off && d.n);
+ $('rOpd').textContent = st.n; $('rRx').textContent = st.rx; $('rAvg').textContent = work.length ? Math.round(st.n / work.length) : 0;
+ const top = Math.max(1, ...st.days.map(d => d.n));
+ const busy = work.slice().sort((a,b) => b.n - a.n)[0];
+ $('rBusy').textContent = busy ? 'Busiest: ' + Number(busy.date.slice(8)) + ' ' + MO[months[mSel].getMonth()].slice(0,3) + ' (' + busy.n + ')' : '';
+ $('daily').innerHTML = st.days.map(d => { const n = Number(d.date.slice(8)); return `<div class="col ${d.date===today?'today':''} ${d.off?'off':''}" title="${n}: ${d.n} patients"><i style="height:${d.off ? 3 : Math.max(3, d.n/top*100)}%"></i>${(n===1 || n%5===0) ? `<small>${n}</small>` : ''}</div>`; }).join('');
+ const tot = bars($('medMonth'), st.meds, 12);
+ $('rMedTotal').textContent = tot + ' medicines written';
+}
+$('monthChips').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (!b) return; mSel = +b.dataset.m; renderReports(); });
+
+/* ---------- MESSAGES + AI reply ---------- */
+const has = (t, words) => words.some(w => t.includes(w));
+function aiReply(text, name) {
+ const t = ' ' + String(text).toLowerCase() + ' ', ur = S.lang === 'ur', doc = S.prof.name, at = S.prof.replyAt, self = DOC.g==='f' ? 'herself' : 'himself', ga = DOC.g==='f' ? 'gi' : 'ge';
+ const hi = ur ? `Assalam o Alaikum ${name},` : `Assalam o Alaikum ${name},`;
+ let kind = 'general', body;
+ if (has(t, ['bleeding','khoon','behosh','faint','unconscious','severe','bohat dard','shadeed','emergency','chakkar','dizzy','saans'])) kind = 'urgent';
+ else if (has(t, ['goli','tablet','medicine','dawai','dawa','dose','side effect','syrup','injection','capsule'])) kind = 'medicine';
+ else if (has(t, ['report','ultrasound','test','lab','scan','x-ray','result'])) kind = 'report';
+ else if (has(t, ['appointment','kab','when','time','visit','aana','booking','saturday','monday','tomorrow','kal'])) kind = 'appointment';
+ else if (has(t, ['thank','shukria','shukriya','better','theek','jazak'])) kind = 'thanks';
+ const R = {
+  urgent: ur ? `Yeh fori tawajjo wali baat lagti hai. Barah-e-karam abhi hospital ki emergency mein tashreef layein ya 1122 par call karein. ${doc} ko aap ka message bata diya jayega.` : `This sounds urgent. Please come to the hospital emergency now or call 1122. ${doc} will be told about your message.`,
+  medicine: ur ? `Aap ka sawal dawai ke baare mein hai. Barah-e-karam khud se koi dawai band ya tabdeel na karein. ${doc} khud aap se is par baat kare${ga} aur aaj ${at} par jawab de${ga}.` : `Thank you for your question about your medicine. Please do not stop or change any medicine on your own. ${doc} will discuss it with you ${self} and reply at ${at} today.`,
+  report: ur ? `Report yahan bhej dein. ${doc} khud report dekh kar aap se baat kare${ga}, aur ${at} par jawab de${ga}.` : `Please send your report here. ${doc} will review it ${self} and reply to you at ${at}.`,
+  appointment: ur ? `OPD Monday se Saturday hoti hai. Apna pasandeeda din bata dein, ${doc} ki team aap ka waqt confirm kar degi.` : `The OPD runs Monday to Saturday. Please reply with the day you prefer and ${doc}'s team will confirm your time.`,
+  thanks: ur ? `Yeh sun kar khushi hui. Allah aap ko sehat de. Follow-up ki tareekh yaad rakhiye ga.` : `We are glad to hear that. Wishing you good health, and please keep your follow-up date.`,
+  general: ur ? `Aap ka message mil gaya hai, shukriya. ${doc} khud aap ko ${at} par jawab de${ga}.` : `Thank you for your message. ${doc} will reply to you ${self} at ${at}.`
+ };
+ body = R[kind];
+ const sign = ur ? `- ${doc} ka clinic (AI assistant)` : `- ${doc}'s clinic (AI assistant)`;
+ return {kind, text: `${hi}\n${body}\n${sign}`};
+}
+const KIND = {urgent:'Urgent', medicine:'Medicine question', report:'Report', appointment:'Appointment', thanks:'Thanks', general:'General'};
+function ago(m) { return m < 60 ? m + ' min ago' : Math.floor(m/60) + ' hr ago'; }
+function renderMsgs() {
+ $('msgSub').textContent = 'AI writes a polite reply. ' + S.prof.name + ' discusses the details ' + (DOC.g==='f' ? 'herself.' : 'himself.');
+ const n = sampleMsgs.filter(m => !S.replied[m.id]).length;
+ $('mBdg').textContent = n; $('mBdg').hidden = !n;
+ $('lnEn').setAttribute('aria-pressed', S.lang !== 'ur'); $('lnUr').setAttribute('aria-pressed', S.lang === 'ur');
+ $('inbox').innerHTML = sampleMsgs.map(m => { const a = aiReply(m.text, m.name); return `<div class="pt"><div><h4>${esc(m.name)} ${S.replied[m.id] ? '<span class="pill ok">Replied</span>' : `<span class="pill ${a.kind==='urgent'?'am':''}">${KIND[a.kind]}</span>`}</h4><p>${esc(m.text)}</p><p style="font-size:12.5px">${ago(m.mins)}</p></div><button class="btn ${S.replied[m.id]?'o':'p'} s" data-msg="${m.id}">${S.replied[m.id]?'View':'Reply'}</button></div>`; }).join('');
+}
+function openMsg(m) {
+ const a = aiReply(m.text, m.name);
+ open(`<div class="shd"><div><h3 style="margin:0">${esc(m.name)}</h3><div class="note">${ago(m.mins)} · ${KIND[a.kind]}</div></div><button class="x" aria-label="Close">×</button></div>
+  <div class="bub in">${esc(m.text)}</div>
+  <div class="ai"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.3L20 10l-5.8 1.7L12 18l-2.2-6.3L4 10l5.8-1.7z"/></svg>AI reply, ready to send</div>
+  <textarea id="aiTxt" style="width:100%;min-height:150px;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px;font-size:16px">${esc(a.text)}</textarea>
+  <div class="note" style="margin:6px 0 12px">You can edit it. The AI never gives medical advice: ${esc(S.prof.name)} discusses details ${DOC.g==='f'?'herself':'himself'}.</div>
+  <div style="display:grid;gap:10px"><a class="btn g w" id="aiSend" target="_blank" rel="noopener">${WA_ICON} Send reply on WhatsApp</a>
+  <button class="btn o w" id="aiRe">Write again</button></div>
+  <div class="note" style="margin-top:8px">Sample patient: WhatsApp lets you choose the contact. In the live version it goes to the patient's own chat.</div>`);
+ const upd = () => { $('aiSend').href = waLink('', $('aiTxt').value); };
+ upd(); $('aiTxt').addEventListener('input', upd);
+ $('aiRe').addEventListener('click', () => { $('aiTxt').value = aiReply(m.text, m.name).text; upd(); toast('Reply written again'); });
+ $('aiSend').addEventListener('click', () => { S.replied[m.id] = 1; save(); renderMsgs(); });
+}
+$('inbox').addEventListener('click', e => { const b = e.target.closest('[data-msg]'); if (!b) return; openMsg(sampleMsgs.find(m => m.id === b.dataset.msg)); });
+function setLang(l) { S.lang = l; save(); renderMsgs(); if ($('tryOut').innerHTML) tryAI(); }
+$('lnEn').addEventListener('click', () => setLang('en'));
+$('lnUr').addEventListener('click', () => setLang('ur'));
+function tryAI() {
+ const t = $('tryIn').value.trim();
+ if (!t) { $('tryOut').innerHTML = '<div class="err">Type a message first.</div>'; return; }
+ const a = aiReply(t, 'patient');
+ $('tryOut').innerHTML = `<div class="bub in">${esc(t)}</div><div class="ai">AI reply · ${KIND[a.kind]}</div><div class="bub out">${esc(a.text)}<small>Ready to send on WhatsApp</small></div>
+  <a class="btn g w" style="margin-top:10px" href="${esc(waLink('', a.text))}" target="_blank" rel="noopener">${WA_ICON} Open in WhatsApp</a>`;
+}
+$('tryGo').addEventListener('click', tryAI);
+
+/* ---------- profile ---------- */
+function openProfile() {
+ open(`<div class="shd"><div><h3 style="margin:0">Doctor profile</h3><div class="note">The portal and every prescription use these details.</div></div><button class="x" aria-label="Close">×</button></div>
+  <div class="field"><label for="fN">Name on portal and prescriptions</label><input id="fN" value="${esc(S.prof.name)}"></div>
+  <div class="field"><label for="fS">Speciality</label><input id="fS" value="${esc(S.prof.spec)}"></div>
+  <div class="field"><label for="fC">Hospital or clinic</label><input id="fC" value="${esc(S.prof.clinic)}"></div>
+  <div class="field"><label for="fR">Replies to WhatsApp messages at</label><input id="fR" value="${esc(S.prof.replyAt)}"></div>
+  <div style="display:grid;gap:10px;margin-top:16px"><button class="btn p w" id="fSave">Save profile</button><button class="btn o w" id="fReset">Clear demo data</button></div>
+  <div class="note" style="margin-top:8px">Clear demo data removes your test prescriptions and replies from this browser.</div>
+  <button class="btn o w" id="fOut" style="margin-top:14px">Log out</button>`);
+ $('fOut').addEventListener('click', () => { close(); logout(); });
+ $('fSave').addEventListener('click', () => {
+  const v = id => $(id).value.trim();
+  S.prof = {name: v('fN') || 'Dr. Sample', spec: v('fS') || 'Consultant', clinic: v('fC') || 'Clinic', replyAt: v('fR') || '7:00 PM'};
+  save(); renderAll(); close(); toast('Profile saved');
+ });
+ let armed = 0;
+ $('fReset').addEventListener('click', () => {
+  if (!armed) { armed = 1; $('fReset').textContent = 'Tap again to clear'; return; }
+  S.rx = []; S.seen = {}; S.replied = {}; save(); renderAll(); close(); toast('Demo data cleared');
  });
 }
-}
-buildSamples();
-let who = 'gm', fil = 'All', undo = null;
-$('todayL').textContent = dLong(today0);
-const LBL = {wait:'Waiting', ok:'Confirmed', seen:'Seen', cx:'Cancelled', new:'New from website'};
-function todays() {
- const k = dayKey(today0);
- return [...sample[who], ...store.filter(b => b.doc===who && b.date===k)].sort((a,b) => a.min - b.min);
-}
-function renderDash() {
- const nNew = id => store.filter(b => b.st==='new' && (!id || b.doc===id)).length;
- $('who').innerHTML = D.map(d => { const n = nNew(d.id); return `<option value="${d.id}">Dr. Sample · ${esc(d.sp)}${n ? ' (' + n + ' new)' : ''}</option>`; }).join('');
- $('bdg').textContent = nNew(); $('bdg').hidden = !nNew();
- $('who').value = who;
- const all = todays();
- const c = s => all.filter(a => s.includes(a.st)).length;
- $('stats').innerHTML = [['Total today', all.length, 1],['Waiting', c(['wait','new','ok'])],['Seen', c(['seen'])],['Cancelled', c(['cx'])]]
-  .map(([l,v,h]) => `<div class="stat ${h?'hi':''}"><b>${v}</b><span>${l}</span></div>`).join('');
- const F = ['All','Waiting','Seen','Cancelled'];
- $('filt').innerHTML = F.map(f => `<button class="chip" data-f="${f}" aria-pressed="${f===fil}">${f}</button>`).join('');
- const map = {Waiting:['wait','new','ok'], Seen:['seen'], Cancelled:['cx']};
- const list = fil==='All' ? all : all.filter(a => map[fil].includes(a.st));
- $('aps').innerHTML = list.length ? list.map(a => card(a)).join('') : '<div class="panel note">Nothing here right now.</div>';
- const d = D.find(x => x.id===who), hours = [];
- for (let h = d.from; h < d.to; h++) hours.push(h);
- const per = Math.max(1, 60/d.step);
- $('tl').innerHTML = hours.map(h => { const n = all.filter(a => Math.floor(a.min/60)===h && a.st!=='cx').length; return `<div>${hr(h)}<i><em style="width:${Math.min(100, n/per*100)}%"></em></i></div>`; }).join('')
-  + `<div style="grid-template-columns:1fr">${daysTxt(d)} · ${d.step} min per patient</div>`;
- const k = dayKey(today0);
- const up = store.filter(b => b.doc===who && b.date > k).sort((a,b) => a.date.localeCompare(b.date) || a.min-b.min);
- $('up').innerHTML = up.length ? up.map(a => card(a, true)).join('') : '<div class="note">Bookings you make on the patient side for later days show up here.</div>';
-}
-function card(a, showDate) {
- const [y,m,d] = a.date.split('-').map(Number), dt = new Date(y,m-1,d);
- const done = a.st==='seen' || a.st==='cx';
- return `<div class="ap ${done?'done':''}" data-tok="${esc(a.tok)}">
-  <div class="t">${t12(a.min)}${showDate ? `<small>${WD[dt.getDay()]} ${dt.getDate()} ${MO[dt.getMonth()]}</small>` : `<small>${esc(a.tok)}</small>`}</div>
-  <div><h4>${esc(a.name)} <span class="pill ${a.st==='ok'?'':a.st}">${LBL[a.st]}</span></h4><p>${esc(a.visit)}${a.why ? ' · ' + esc(a.why) : ''}</p></div>
-  <div class="acts">${done ? `<button data-a="back">Undo</button>` : `${a.st==='new' ? '<button data-a="ok">Confirm</button>' : ''}<button data-a="seen">Mark seen</button><button data-a="cx">Cancel</button>`}<button class="wa" data-a="wa">WhatsApp reply</button></div>
- </div>`;
-}
-function find(tok) { return [...sample[who], ...store].find(a => a.tok===tok && a.doc===who); }
-function toast(msg, fn) {
- $('tMsg').textContent = msg; undo = fn; $('tUndo').hidden = !fn; $('toast').classList.add('on');
- clearTimeout(toast.t); toast.t = setTimeout(() => $('toast').classList.remove('on'), 4000);
-}
-$('tUndo').addEventListener('click', () => { if (undo) undo(); $('toast').classList.remove('on'); });
-function onAct(e) {
- const b = e.target.closest('[data-a]'); if (!b) return;
- const a = find(b.closest('.ap').dataset.tok); if (!a) return;
- const prev = a.st;
- if (b.dataset.a === 'wa') return openReply(a);
- const set = st => { a.st = st; if (a.smp) stMap[a.doc + '|' + a.tok] = st; save(); renderDash(); renderDocs(); };
- set(b.dataset.a === 'back' ? (a.smp ? 'wait' : 'new') : b.dataset.a);
- toast(a.name + ': ' + LBL[a.st].toLowerCase(), () => set(prev));
-}
-$('aps').addEventListener('click', onAct);
-$('up').addEventListener('click', onAct);
-$('filt').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; fil = b.dataset.f; renderDash(); });
-$('who').addEventListener('change', () => { who = $('who').value; renderDash(); });
+$('openProfile').addEventListener('click', openProfile);
 
-let rA = null, rI = 0;
-const when = a => { const [y,m,d] = a.date.split('-').map(Number), dt = new Date(y,m-1,d); return (a.date===dayKey(today0) ? 'today' : 'on ' + WD[dt.getDay()] + ' ' + dt.getDate() + ' ' + MO[dt.getMonth()]) + ' at ' + t12(a.min); };
-const waNum = p => { const x = String(p||'').replace(/\D/g,''); return /^03\d{9}$/.test(x) ? '92' + x.slice(1) : /^923\d{9}$/.test(x) ? x : ''; };
-const TPL = [
- ['Confirm', a => `Assalam o Alaikum ${a.name}, your appointment at Kiran International Hospital is confirmed ${when(a)}. Token: ${a.tok}. Please arrive 10 minutes early.`],
- ['Running late', a => `Assalam o Alaikum ${a.name}, the doctor is running about 20 minutes late today. Your token ${a.tok} is safe. Sorry for the wait.`],
- ['Reschedule', a => `Assalam o Alaikum ${a.name}, the doctor is not available ${when(a)}. Please reply with a time that suits you, or book again on our website.`],
- ['Bring reports', a => `Assalam o Alaikum ${a.name}, please bring your previous reports and prescriptions to your appointment ${when(a)}. Token: ${a.tok}.`]
-];
-function openReply(a) {
- lastFocus = document.activeElement; rA = a; rI = 0;
- $('rTitle').textContent = 'Reply to ' + a.name;
- $('rSub').textContent = t12(a.min) + ' · ' + a.tok;
- renderReply(); show('reply'); setTimeout(() => $('close3').focus(), 30);
+/* ---------- login ---------- */
+const WHO = 'kih-consultant-who';
+$('lgList').innerHTML = DOCS.map(d => `<button class="pt" style="text-align:left;width:100%;cursor:pointer" data-lg="${d.id}"><div><h4>${esc(d.name)}</h4><p>${esc(d.spec)}</p><p style="font-size:13.5px">Username <b>${d.id}</b> · PIN <b>${d.pin}</b></p></div><span class="btn o s">Use</span></button>`).join('');
+$('lgList').addEventListener('click', e => { const b = e.target.closest('[data-lg]'); if (!b) return; const d = DOCS.find(x => x.id === b.dataset.lg); $('lgU').value = d.id; $('lgP').value = d.pin; $('lgErr').textContent = ''; $('lgGo').focus(); });
+function login() {
+ const u = $('lgU').value.trim().toLowerCase().replace(/^dr\.?\s*/,''), d = DOCS.find(x => x.id === u);
+ if (!d || $('lgP').value.trim() !== d.pin) { $('lgErr').textContent = 'Username or PIN is not right. Tap a demo login to fill it in.'; return; }
+ try { localStorage.setItem(WHO, d.id); } catch (e) {}
+ $('lgP').value = ''; $('lgErr').textContent = '';
+ enter(d); toast('Welcome, ' + S.prof.name);
 }
-function renderReply() {
- $('tpl').innerHTML = TPL.map(([l],i) => `<button data-i="${i}" aria-pressed="${i===rI}">${l}</button>`).join('');
- const txt = TPL[rI][1](rA);
- $('rMsg').textContent = txt;
- const num = rA.smp ? '' : waNum(rA.phone);
- $('rSend').href = 'https://wa.me/' + num + '?text=' + encodeURIComponent(txt);
- $('rNote').textContent = num ? 'Opens WhatsApp straight to the patient’s number (' + rA.phone + ') with this message ready.' : 'Sample patient: WhatsApp lets you pick who to send it to. For website bookings it opens the patient’s own number.';
-}
-$('tpl').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b) return; rI = +b.dataset.i; renderReply(); });
-
-let armed = 0;
-$('reset').addEventListener('click', () => {
- if (!armed) { armed = 1; $('reset').textContent = 'Tap again to clear'; setTimeout(() => { armed = 0; $('reset').textContent = 'Clear demo bookings'; }, 3000); return; }
- armed = 0; store = []; stMap = {}; save(); buildSamples(); $('reset').textContent = 'Clear demo bookings';
- renderDocs(); renderDash(); toast('Demo bookings cleared');
-});
-addEventListener('storage', () => { load(); buildSamples(); renderDocs(); renderDash(); });
-
-$('sheet').addEventListener('focusin', e => {
- if (!/INPUT|TEXTAREA/.test(e.target.tagName)) return;
- setTimeout(() => { try { e.target.scrollIntoView({block:'center', behavior:'smooth'}); } catch (x) {} }, 320);
-});
-if (window.visualViewport) visualViewport.addEventListener('resize', () => { $('veil').style.height = visualViewport.height + 'px'; });
+$('lgGo').addEventListener('click', login);
+$('lgP').addEventListener('keydown', e => { if (e.key === 'Enter') login(); });
+function enter(d) { loadDoctor(d); renderRows(); renderAll(); document.body.classList.remove('out'); if (!VIEWS.includes(location.hash.slice(1))) history.replaceState(null, '', '#today'); route(); }
+function logout() { try { localStorage.removeItem(WHO); } catch (e) {} DOC = null; S = null; KEY = ''; document.body.classList.add('out'); history.replaceState(null, '', '#login'); route(); toast('Logged out'); }
 
 /* ---------- routing ---------- */
+const VIEWS = ['today','check','reports','messages'];
+function go(v) { if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v); route(); }
 function route() {
- const d = location.hash === '#doctor';
- $('viewP').hidden = d; $('viewD').hidden = !d;
- $('tabP').setAttribute('aria-selected', !d); $('tabD').setAttribute('aria-selected', d);
- if (d) renderDash();
+ let v = location.hash.slice(1); if (!VIEWS.includes(v)) v = 'today';
+ if (!DOC) v = 'login';
+ $('v-login').hidden = v !== 'login';
+ for (const x of VIEWS) { $('v-' + x).hidden = x !== v; $('t-' + x).setAttribute('aria-selected', x === v); }
+ if (DOC && v === 'check' && !$('rxRows').innerHTML) startCheck(null);
  try { scrollTo(0,0); } catch (e) {}
 }
-$('tabP').addEventListener('click', () => { history.replaceState(null,'',location.pathname + location.search); route(); });
-$('tabD').addEventListener('click', () => { location.hash = 'doctor'; route(); });
+document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) go(b.dataset.v); });
 addEventListener('hashchange', route);
+addEventListener('storage', () => { if (!DOC) return; try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o) S = Object.assign(S, o); } catch (e) {} renderAll(); });
 
-renderSpecs(); renderDocs(); renderDash(); route();
+function renderAll() { renderHead(); renderToday(); renderReports(); renderMsgs(); renderPaper(); }
+let who = null; try { who = localStorage.getItem(WHO); } catch (e) {}
+const d0 = DOCS.find(d => d.id === who);
+if (d0) enter(d0); else { document.body.classList.add('out'); route(); }
 }
 </script>
-
 </body>
 </html>
