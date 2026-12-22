@@ -503,8 +503,8 @@ $('monthChips').addEventListener('click', e => { const b = e.target.closest('[da
 /* ---------- MESSAGES + AI reply ---------- */
 const has = (t, words) => words.some(w => t.includes(w));
 function aiReply(text, name) {
- const t = ' ' + String(text).toLowerCase() + ' ', ur = S.lang === 'ur', doc = S.prof.name, at = S.prof.replyAt, self = DOC.g==='f' ? 'herself' : 'himself', ga = DOC.g==='f' ? 'gi' : 'ge';
- const hi = ur ? `Assalam o Alaikum ${name},` : `Assalam o Alaikum ${name},`;
+ const t = ' ' + String(text).toLowerCase() + ' ', ur = S.lang === 'ur', doc = S.prof.name, at = S.prof.replyAt, self = DOC.g==='f' ? 'herself' : 'himself', ga = DOC.g==='f' ? 'ngi' : 'nge';
+ const hi = name ? `Assalam o Alaikum ${name},` : 'Assalam o Alaikum,';
  let kind = 'general', body;
  if (has(t, ['bleeding','khoon','behosh','faint','unconscious','severe','bohat dard','shadeed','emergency','chakkar','dizzy','saans'])) kind = 'urgent';
  else if (has(t, ['goli','tablet','medicine','dawai','dawa','dose','side effect','syrup','injection','capsule'])) kind = 'medicine';
@@ -554,7 +554,7 @@ $('lnUr').addEventListener('click', () => setLang('ur'));
 function tryAI() {
  const t = $('tryIn').value.trim();
  if (!t) { $('tryOut').innerHTML = '<div class="err">Type a message first.</div>'; return; }
- const a = aiReply(t, 'patient');
+ const a = aiReply(t, '');
  $('tryOut').innerHTML = `<div class="bub in">${esc(t)}</div><div class="ai">AI reply · ${KIND[a.kind]}</div><div class="bub out">${esc(a.text)}<small>Ready to send on WhatsApp</small></div>
   <a class="btn g w" style="margin-top:10px" href="${esc(waLink('', a.text))}" target="_blank" rel="noopener">${WA_ICON} Open in WhatsApp</a>`;
 }
