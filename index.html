@@ -542,7 +542,7 @@ let rA = null, rI = 0;
 const when = a => { const [y,m,d] = a.date.split('-').map(Number), dt = new Date(y,m-1,d); return (a.date===dayKey(today0) ? 'today' : 'on ' + WD[dt.getDay()] + ' ' + dt.getDate() + ' ' + MO[dt.getMonth()]) + ' at ' + t12(a.min); };
 const waNum = p => { const x = String(p||'').replace(/\D/g,''); return /^03\d{9}$/.test(x) ? '92' + x.slice(1) : /^923\d{9}$/.test(x) ? x : ''; };
 const TPL = [
- ['Confirm', a => `Assalam o Alaikum ${a.name}, your appointment at Kiran International Hospital is confirmed for ${when(a)}. Token: ${a.tok}. Please arrive 10 minutes early.`],
+ ['Confirm', a => `Assalam o Alaikum ${a.name}, your appointment at Kiran International Hospital is confirmed ${when(a)}. Token: ${a.tok}. Please arrive 10 minutes early.`],
  ['Running late', a => `Assalam o Alaikum ${a.name}, the doctor is running about 20 minutes late today. Your token ${a.tok} is safe. Sorry for the wait.`],
  ['Reschedule', a => `Assalam o Alaikum ${a.name}, the doctor is not available ${when(a)}. Please reply with a time that suits you, or book again on our website.`],
  ['Bring reports', a => `Assalam o Alaikum ${a.name}, please bring your previous reports and prescriptions to your appointment ${when(a)}. Token: ${a.tok}.`]
