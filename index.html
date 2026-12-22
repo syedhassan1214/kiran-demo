@@ -339,7 +339,7 @@ function loadDoctor(doc) {
    hist.push({date:k, n, rx, meds});
   }
  }
- sampleDone = Array.from({length:9}, (_,i) => { const t = new Date(now); t.setHours(9, 10 + i*22, 0, 0); return {id:'s'+i, name: NAMES[i] + ' ' + LAST[(i+5)%LAST.length], dx: DX[i%DX.length], at: t.getTime(), smp:1}; });
+ sampleDone = Array.from({length:9}, (_,i) => { const t = new Date(now.getTime() - (9-i)*22*60000 - 5*60000); return {id:'s'+i, name: NAMES[i] + ' ' + LAST[(i+5)%LAST.length], dx: DX[i%DX.length], at: t.getTime(), smp:1}; });
  sampleQueue = doc.queue.map(([name,age,why],i) => ({id:'q'+i, name, age, why}));
  sampleMsgs = doc.msgs.map(([name,mins,text],i) => ({id:'m'+i, name, mins, text}));
  S = {rx:[], seen:{}, replied:{}, prof:{name:doc.name, spec:doc.spec, clinic:'Kiran International Hospital', replyAt:'7:00 PM'}, lang:'en'};
